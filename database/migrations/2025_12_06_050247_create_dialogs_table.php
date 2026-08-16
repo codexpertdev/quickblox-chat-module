@@ -1,0 +1,33 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('dialogs', function (Blueprint $table) {
+            $table->id();
+            $table->string('qb_dialog_id')->unique();
+            $table->tinyInteger('type')->comment('2=group, 3=private');
+            $table->string('name')->nullable();
+            $table->json('occupants')->nullable();
+            $table->text('last_message')->nullable();
+            $table->timestamp('last_message_date_sent')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('dialogs');
+    }
+};
